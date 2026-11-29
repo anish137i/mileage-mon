@@ -1,6 +1,17 @@
 # Milage Mon application 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Project Overview
+
+**Mileage Mon** is a React Native application built with Expo that tracks fuel efficiency and mileage. It uses file-based routing via `expo-router` and React Navigation for tab navigation.
+
+### Key Technologies
+- **Expo** (SDK 58) with React Native 0.88.1
+- **TypeScript** with strict mode
+- **expo-router** for file-based routing
+- **React Navigation** (bottom tabs, modals, stack navigation)
+- **React Native Reanimated** for animations
+- **AsyncStorage** for local persistence
+
 
 ## Get started
 0. Create Env
