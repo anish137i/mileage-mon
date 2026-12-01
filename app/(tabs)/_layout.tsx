@@ -1,9 +1,7 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
@@ -13,10 +11,11 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: '#22C55E',
-        headerShown: true,
+        headerShown: false,
         tabBarButton: HapticTab,
         headerStyle: {
           backgroundColor: colorScheme === 'dark' ? '#0F172A' : '#FFFFFF',
+          paddingTop: 20,
         },
         headerTintColor: colorScheme === 'dark' ? '#FFFFFF' : '#000000',
       }}>

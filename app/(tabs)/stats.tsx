@@ -1,8 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Dimensions } from 'react-native';
-import { useMileage } from '../../context/MileageContext';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 import { IconSymbol } from '@/components/ui/icon-symbol';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Dimensions, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useMileage } from '../../context/MileageContext';
 
 const { width } = Dimensions.get('window');
 
@@ -88,6 +87,7 @@ export default function StatsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 20,
   },
   content: {
     padding: 24,
