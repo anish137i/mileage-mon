@@ -1,3 +1,4 @@
+import { LoadingIcon } from '@/components/loading-icon';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Dimensions, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -18,7 +19,7 @@ export default function StatsScreen() {
   const subtextColor = isDark ? '#94A3B8' : '#64748B';
   const cardBg = isDark ? '#1E293B' : '#F1F5F9';
 
-  if (loading) return null;
+  if (loading) return <LoadingIcon fullScreen message="Calculating efficiency..." />;
 
   return (
     <ScrollView 

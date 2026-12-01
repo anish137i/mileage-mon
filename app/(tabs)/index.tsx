@@ -1,3 +1,4 @@
+import { LoadingIcon } from '@/components/loading-icon';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useRouter } from 'expo-router';
@@ -17,7 +18,7 @@ export default function HomeScreen() {
   const subtextColor = isDark ? '#94A3B8' : '#64748B';
   const cardBg = isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(241, 245, 249, 0.8)';
 
-  if (loading) return null;
+  if (loading) return <LoadingIcon fullScreen message="Loading your trips..." />;
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0F172A' : '#F8FAFC' }]}>

@@ -3,6 +3,7 @@ import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView, Alert,
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useMileage } from '../context/MileageContext';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { LoadingIcon } from '@/components/loading-icon';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 
 export default function AddEntryScreen() {
@@ -17,8 +18,10 @@ export default function AddEntryScreen() {
   const [odometer, setOdometer] = useState(existingEntry ? String(existingEntry.odometer) : '');
   const [fuel, setFuel] = useState(existingEntry ? String(existingEntry.fuelAdded) : '');
   const [cost, setCost] = useState(existingEntry ? String(existingEntry.fuelCost) : '');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async () => {
+    if (submitting) return;
     const odoNum = parseFloat(odometer);
     const fuelNum = parseFloat(fuel);
     const costNum = parseFloat(cost);
@@ -33,12 +36,17 @@ export default function AddEntryScreen() {
       return;
     }
 
-    if (existingEntry) {
-      await updateEntry(existingEntry.id, odoNum, fuelNum, costNum);
-    } else {
-      await addEntry(odoNum, fuelNum, costNum);
+    try {
+      setSubmitting(true);
+      if (existingEntry) {
+        await updateEntry(existingEntry.id, odoNum, fuelNum, costNum);
+      } else {
+        await addEntry(odoNum, fuelNum, costNum);
+      }
+      router.replace('/(tabs)/stats');
+    } finally {
+      setSubmitting(false);
     }
-    router.replace('/(tabs)/stats');
   };
 
   const handleDelete = () => {
@@ -114,10 +122,15 @@ export default function AddEntryScreen() {
         </View>
 
         <TouchableOpacity 
-          style={styles.button} 
+          style={[styles.button, submitting && { opacity: 0.85 }]} 
           onPress={handleSubmit}
+          disabled={submitting}
         >
-          <Text style={styles.buttonText}>{existingEntry ? 'Update Entry' : 'Save Entry'}</Text>
+          {submitting ? (
+            <LoadingIcon size="small" color="#FFFFFF" />
+          ) : (
+            <Text style={styles.buttonText}>{existingEntry ? 'Update Entry' : 'Save Entry'}</Text>
+          )}
         </TouchableOpacity>
 
         <TouchableOpacity 
