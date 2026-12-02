@@ -111,7 +111,7 @@ npx eas login
 
 ```
 
-#### Build Android for AAp
+#### Build Android for App
 
 ```bash
 npx eas build --platform android
